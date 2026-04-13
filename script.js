@@ -1,14 +1,15 @@
 // ============================================================================
-// GERENCIADOR DO JOGO - ENCONTRAR PALAVRA
+// GERENCIADOR DO JOGO - DESCOBRIR A PALAVRA
 // ============================================================================
 
-class GameManager {
+class WordDiscoveryGame {
     constructor() {
-        this.word = '';
+        this.secretWord = '';
         this.matrix = [];
         this.selectedColumns = [];
         this.iteration = 0;
         this.n = 0;
+        this.guesses = 0;
 
         // Elementos do DOM
         this.inputSection = document.getElementById('inputSection');
@@ -19,6 +20,7 @@ class GameManager {
         this.startBtn = document.getElementById('startBtn');
         this.clearBtn = document.getElementById('clearBtn');
         this.submitBtn = document.getElementById('submitBtn');
+        this.guessBtn = document.getElementById('guessBtn');
         this.resetBtn = document.getElementById('resetBtn');
         this.playAgainBtn = document.getElementById('playAgainBtn');
 
@@ -29,7 +31,7 @@ class GameManager {
         this.matrixDisplay = document.getElementById('matrixDisplay');
         this.columnButtonsContainer = document.getElementById('columnButtons');
         this.statusMessage = document.getElementById('statusMessage');
-
+        this.guessInput = document.getElementById('guessInput');
         this.victoryWord = document.getElementById('victoryWord');
         this.victoryIterations = document.getElementById('victoryIterations');
 
@@ -37,10 +39,16 @@ class GameManager {
         this.startBtn.addEventListener('click', () => this.startGame());
         this.clearBtn.addEventListener('click', () => this.clearSelection());
         this.submitBtn.addEventListener('click', () => this.submitSelection());
+        this.guessBtn.addEventListener('click', () => this.makeGuess());
         this.resetBtn.addEventListener('click', () => this.resetGame());
         this.playAgainBtn.addEventListener('click', () => this.resetGame());
+        
         this.wordInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.startGame();
+        });
+        
+        this.guessInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') this.makeGuess();
         });
     }
 
@@ -49,13 +57,13 @@ class GameManager {
     // ========================================================================
 
     /**
-     * Inicia o jogo com a palavra digitada
+     * Inicia o jogo com a palavra digitada pelo usuário
      */
     startGame() {
         const input = this.wordInput.value.trim().toUpperCase();
 
         if (!input) {
-            this.showStatusMessage('Por favor, digite uma palavra!', 'error');
+            this.showStatusMessage('Digite uma palavra para começar!', 'error');
             return;
         }
 
@@ -64,9 +72,16 @@ class GameManager {
             return;
         }
 
-        this.word = input;
-        this.n = this.word.length;
+        // Validar apenas letras
+        if (!/^[A-ZÁÉÍÓÚÃÕÇ]+$/.test(input)) {
+            this.showStatusMessage('Digite apenas letras!', 'error');
+            return;
+        }
+
+        this.secretWord = input;
+        this.n = this.secretWord.length;
         this.iteration = 0;
+        this.guesses = 0;
 
         // Gerar matriz inicial
         this.generateMatrix();
@@ -87,8 +102,8 @@ class GameManager {
             const row = [];
             for (let j = 0; j < this.n; j++) {
                 if (i === j) {
-                    // Diagonal = palavra
-                    row.push(this.word[i]);
+                    // Diagonal = palavra secreta
+                    row.push(this.secretWord[i]);
                 } else {
                     // Preenchimento alfabético: (i * n + j) % 26
                     const letterIndex = (i * this.n + j) % alphabet.length;
@@ -127,18 +142,9 @@ class GameManager {
         this.n = newMatrix.length;
         this.selectedColumns = [];
 
-        // Ler diagonal
-        const diagonal = this.readDiagonal();
-
-        // Verificar vitória
-        if (diagonal === this.word) {
-            this.showVictory();
-            return;
-        }
-
         this.iteration++;
         this.updateDisplay();
-        this.showStatusMessage(`Diagonal: ${diagonal}. Tente novamente!`, 'warning');
+        this.showStatusMessage('✨ Matriz transformada! Leia a diagonal...', 'success');
     }
 
     /**
@@ -155,11 +161,36 @@ class GameManager {
     }
 
     /**
+     * Processa a adivinhação do usuário
+     */
+    makeGuess() {
+        const guess = this.guessInput.value.trim().toUpperCase();
+
+        if (!guess) {
+            this.showStatusMessage('Digite a palavra que você leu na diagonal!', 'error');
+            return;
+        }
+
+        this.guesses++;
+
+        if (guess === this.secretWord) {
+            this.showVictory();
+        } else {
+            this.showStatusMessage(
+                `❌ Errado! "${guess}" não é a palavra. Tente novamente! (Tentativa ${this.guesses})`,
+                'error'
+            );
+            this.guessInput.value = '';
+            this.guessInput.focus();
+        }
+    }
+
+    /**
      * Mostra tela de vitória
      */
     showVictory() {
-        this.victoryWord.textContent = this.word;
-        this.victoryIterations.textContent = this.iteration - 1; // -1 porque a última iteração já foi contada
+        this.victoryWord.textContent = this.secretWord;
+        this.victoryIterations.textContent = `${this.guesses} tentativa${this.guesses > 1 ? 's' : ''} - ${this.iteration} transformação${this.iteration > 1 ? 's' : ''}`;
         this.gameSection.style.display = 'none';
         this.victorySection.style.display = 'flex';
     }
@@ -177,7 +208,11 @@ class GameManager {
         this.victorySection.style.display = 'none';
         this.selectedColumns = [];
         this.statusMessage.style.display = 'none';
-        this.targetWord.textContent = this.word;
+        this.guessInput.value = '';
+
+        // Mostra "???" porque o usuário sabe a palavra, mas precisa redescobri-la
+        this.targetWord.textContent = '???';
+        this.targetWord.style.color = '#6b7280';
     }
 
     /**
@@ -300,15 +335,8 @@ class GameManager {
     updateDiagonalDisplay() {
         const diagonal = this.readDiagonal();
         this.diagonalResult.textContent = diagonal;
-
-        // Mudar cor se é igual à palavra
-        if (diagonal === this.word) {
-            this.diagonalResult.style.color = '#10b981';
-            this.diagonalResult.style.fontWeight = 'bold';
-        } else {
-            this.diagonalResult.style.color = '#6366f1';
-            this.diagonalResult.style.fontWeight = '700';
-        }
+        this.diagonalResult.style.color = '#6366f1';
+        this.diagonalResult.style.fontWeight = '700';
     }
 
     /**
@@ -325,16 +353,18 @@ class GameManager {
      * Reseta o jogo
      */
     resetGame() {
-        this.word = '';
+        this.secretWord = '';
         this.matrix = [];
         this.selectedColumns = [];
         this.iteration = 0;
         this.n = 0;
+        this.guesses = 0;
 
         this.wordInput.value = '';
         this.inputSection.style.display = 'block';
         this.gameSection.style.display = 'none';
         this.victorySection.style.display = 'none';
+        this.guessInput.value = '';
         this.hideStatusMessage();
 
         this.wordInput.focus();
@@ -347,11 +377,6 @@ class GameManager {
         this.statusMessage.textContent = message;
         this.statusMessage.className = `status-message ${type}`;
         this.statusMessage.style.display = 'block';
-
-        // Auto-hide para mensagens de sucesso
-        if (type === 'success') {
-            setTimeout(() => this.hideStatusMessage(), 3000);
-        }
     }
 
     /**
@@ -368,6 +393,12 @@ class GameManager {
 // ============================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    const game = new GameManager();
+    const game = new WordDiscoveryGame();
     document.getElementById('wordInput').focus();
 });
+
+    // ========================================================================
+    // FUNÇÕES PRINCIPAIS
+    // ========================================================================
+
+

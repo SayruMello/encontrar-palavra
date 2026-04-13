@@ -18,11 +18,19 @@
         <main class="main-content">
             <!-- Input Section -->
             <section class="input-section" id="inputSection">
-                <h2>🤔 Descubra a Palavra!</h2>
-                <p style="margin-bottom: 20px; color: #666;">Selecione as colunas e descubra qual é a palavra lendo a diagonal.</p>
-                <button id="startBtn" class="btn btn-primary btn-large">Começar Jogo</button>
+                <h2>🎯 Digite a Palavra</h2>
+                <p style="margin-bottom: 20px; color: #666;">Digite a palavra que você quer descobrir novamente através das transformações.</p>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="wordInput" 
+                        placeholder="Digite uma palavra..." 
+                        maxlength="20"
+                    >
+                    <button id="startBtn" class="btn btn-primary">Começar Jogo</button>
+                </div>
                 <div class="examples">
-                    <small>💡 Há uma palavra oculta na matriz. Use a lógica para descobri-la!</small>
+                    <small>💡 Digite a palavra (ex: GATO, OLA, LIVRO). Você saberá qual é, mas terá que descobri-la novamente na diagonal!</small>
                 </div>
             </section>
 

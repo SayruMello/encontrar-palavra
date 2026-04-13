@@ -3,6 +3,8 @@
  * Mostra passo a passo como o algoritmo funciona
  */
 
+export {};
+
 function generateInitialMatrix(word: string): string[][] {
   const n = word.length;
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
