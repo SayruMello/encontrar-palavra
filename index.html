@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Encontrar Palavra - Jogo da Matriz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎯 Encontrar Palavra</h1>
+            <p class="subtitle">Selecione as colunas certas para encontrar a palavra!</p>
+        </header>
+
+        <!-- Game Section -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section" id="inputSection">
+                <h2>🤔 Descubra a Palavra!</h2>
+                <p style="margin-bottom: 20px; color: #666;">Selecione as colunas e descubra qual é a palavra lendo a diagonal.</p>
+                <button id="startBtn" class="btn btn-primary btn-large">Começar Jogo</button>
+                <div class="examples">
+                    <small>💡 Há uma palavra oculta na matriz. Use a lógica para descobri-la!</small>
+                </div>
+            </section>
+
+            <!-- Game Section -->
+            <section class="game-section" id="gameSection" style="display: none;">
+                <!-- Info Bar -->
+                <div class="info-bar">
+                    <div class="info-item">
+                        <span class="label">Palavra:</span>
+                        <span id="targetWord" class="value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Iteração:</span>
+                        <span id="iteration" class="value">1</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Diagonal:</span>
+                        <span id="diagonalResult" class="value"></span>
+                    </div>
+                </div>
+
+                <!-- Matrix Display -->
+                <div class="matrix-container">
+                    <div class="matrix" id="matrixDisplay"></div>
+                </div>
+
+                <!-- Selection Instructions -->
+                <div class="instructions">
+                    <p>👇 Clique nos números das colunas que deseja selecionar (em ordem):</p>
+                </div>
+
+                <!-- Column Selection -->
+                <div class="selection-area">
+                    <div class="column-buttons" id="columnButtons"></div>
+                </div>
+
+                <!-- Selected Columns Display -->
+                <div class="selected-display">
+                    <p>Colunas selecionadas: <strong id="selectedCols">nenhuma</strong></p>
+                    <div class="buttons-group">
+                        <button id="clearBtn" class="btn btn-secondary">Limpar</button>
+                        <button id="submitBtn" class="btn btn-success">Confirmar Seleção</button>
+                        <button id="resetBtn" class="btn btn-warning">Novo Jogo</button>
+                    </div>
+                </div>
+
+                <!-- Status Message -->
+                <div id="statusMessage" class="status-message"></div>
+            </section>
+
+            <!-- Victory Section -->
+            <section class="victory-section" id="victorySection" style="display: none;">
+                <div class="victory-card">
+                    <h2>🎉 PARABÉNS!</h2>
+                    <p>Você encontrou a palavra:</p>
+                    <h1 id="victoryWord"></h1>
+                    <p>Completado em <span id="victoryIterations"></span> iteração(ões)</p>
+                    <button id="playAgainBtn" class="btn btn-primary btn-large">Jogar Novamente</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>💡 Dica: Cada coluna selecionada vira uma linha. Leia a diagonal para encontrar a palavra!</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
