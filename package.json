@@ -1,0 +1,19 @@
+{
+  "name": "encontrar-palavra",
+  "version": "1.0.0",
+  "description": "Programa para encontrar palavras através de seleção de colunas em matriz",
+  "main": "dist/app.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "dev": "ts-node src/app.ts"
+  },
+  "keywords": ["palavra", "matriz", "jogo"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.0.0"
+  }
+}
